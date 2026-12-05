@@ -139,7 +139,7 @@ const experienceData = [
     title: "Magang di Komidigi",
     company: "Kementerian Komunikasi dan Digital",
     description: "Membuat SOP, modul, dan desain grafis untuk keamanan digital.",
-    fullDescription: "Melakukan magang selama 3 bulan di Dinas Komunikasi dan Informatika Kabupaten Garut. Fokus pada pengembangan sistem keamanan digital dan edukasi masyarakat tentang cyber security.",
+    fullDescription: "Melakukan magang selama 4 bulan di Kementerian Komunikasi dan Digital. Fokus pada pengembangan sistem keamanan digital dan edukasi masyarakat tentang cyber security.",
     date: "2024",
     image: "img/kominfo.jpg",
     tags: ["Internship", "Government", "Digital Security"],
