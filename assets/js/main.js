@@ -1,45 +1,42 @@
 'use strict';
 
+// ========== PLACEHOLDER IMAGE ==========
+// Pengganti via.placeholder.com (sudah tidak andal). Gambar dibuat inline (SVG),
+// jadi tidak butuh internet. Ganti dengan path gambar asli, misal "img/sertifikat-1.jpg".
+function placeholderImg(text, w = 800, h = 500) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+    `<rect width="100%" height="100%" fill="#157668"/>` +
+    `<text x="50%" y="50%" fill="#ffffff" font-family="Arial, sans-serif" font-size="${Math.round(w / 16)}" ` +
+    `text-anchor="middle" dominant-baseline="middle">${text}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
 // ========== DATA ==========
 const projectsData = [
   {
+    id: 3,
+    title: "Desain UI/UX Website",
+    category: "design",
+    description: "Mendesain antarmuka website menggunakan Figma dengan pendekatan user-centered.",
+    fullDescription: "Proyek desain UI/UX untuk aplikasi mobile dengan fokus pada user experience. Menggunakan metode design thinking dan user research untuk menciptakan interface yang intuitif, menarik, dan memenuhi kebutuhan pengguna. Termasuk wireframing, prototyping, dan user testing.",
+    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=500&fit=crop",
+    tags: ["UI/UX", "Web Design", "Prototyping"],
+    technologies: ["Figma", "Adobe XD", "Miro", "Maze"],
+    features: ["User research dan persona development", "Wireframing dan low-fidelity prototyping", "High-fidelity mockups dengan design system", "Usability testing dan iterasi design"],
+    demoLink: "#",
+    githubLink: "#",
+    featured: true
+  },
+  {
     id: 1,
-    title: "Sistem Informasi Kominfo",
+    title: "Sistem Informasi Komdigi",
     category: "web",
-    description: "Merancang SOP dan desain modul keamanan digital saat magang di Kominfo.",
-    fullDescription: "Proyek ini merupakan hasil dari magang di Dinas Komunikasi dan Informatika Garut. Saya bertanggung jawab dalam merancang Standard Operating Procedure (SOP) untuk keamanan digital dan mendesain modul pembelajaran interaktif untuk meningkatkan awareness masyarakat tentang keamanan siber.",
+    description: "Merancang SOP dan desain modul keamanan digital saat magang di Komdigi.",
+    fullDescription: "Proyek ini merupakan hasil dari magang di Kementerian Komunikasi. Saya bertanggung jawab dalam merancang Standard Operating Procedure (SOP) untuk keamanan digital dan mendesain modul pembelajaran interaktif untuk meningkatkan awareness masyarakat tentang keamanan siber.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
     tags: ["UI/UX", "SOP Design", "Government"],
     technologies: ["Figma", "Adobe Illustrator", "Microsoft Office"],
     features: ["Desain SOP keamanan digital yang komprehensif", "Modul pembelajaran interaktif", "Dokumentasi sistem yang terstruktur", "Wireframe dan prototyping untuk sistem informasi"],
-    demoLink: "#",
-    githubLink: "#",
-    featured: true
-  },
-  {
-    id: 2,
-    title: "Konfigurasi Jaringan Skyline",
-    category: "network",
-    description: "Membangun koneksi point-to-point dan membantu tim IT dalam konfigurasi jaringan.",
-    fullDescription: "Selama bekerja di PT Skyline Semesta, saya membantu tim IT dalam konfigurasi jaringan point-to-point menggunakan Mikrotik dan Ubiquiti. Proyek ini mencakup instalasi, konfigurasi, troubleshooting, dan dokumentasi lengkap sistem jaringan perusahaan.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop",
-    tags: ["Networking", "IT Support", "Infrastructure"],
-    technologies: ["Mikrotik", "Ubiquiti", "Cisco", "Network Tools"],
-    features: ["Konfigurasi point-to-point connection", "Network troubleshooting dan optimization", "Dokumentasi network topology", "Performance monitoring dan reporting"],
-    demoLink: "#",
-    githubLink: "#",
-    featured: true
-  },
-  {
-    id: 3,
-    title: "Desain UI/UX Aplikasi",
-    category: "design",
-    description: "Mendesain antarmuka aplikasi menggunakan Figma dengan pendekatan user-centered.",
-    fullDescription: "Proyek desain UI/UX untuk aplikasi mobile dengan fokus pada user experience. Menggunakan metode design thinking dan user research untuk menciptakan interface yang intuitif, menarik, dan memenuhi kebutuhan pengguna. Termasuk wireframing, prototyping, dan user testing.",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=500&fit=crop",
-    tags: ["UI/UX", "Mobile Design", "Prototyping"],
-    technologies: ["Figma", "Adobe XD", "Miro", "Maze"],
-    features: ["User research dan persona development", "Wireframing dan low-fidelity prototyping", "High-fidelity mockups dengan design system", "Usability testing dan iterasi design"],
     demoLink: "#",
     githubLink: "#",
     featured: true
@@ -56,7 +53,7 @@ const projectsData = [
     features: ["Fully responsive design (mobile-first)", "Smooth scroll animations dan transitions", "SEO optimized dengan semantic HTML", "Fast loading speed dengan lazy loading"],
     demoLink: "#",
     githubLink: "#",
-    featured: false
+    featured: true
   },
   {
     id: 5,
@@ -71,6 +68,20 @@ const projectsData = [
     demoLink: "#",
     githubLink: "#",
     featured: false
+  },
+  {
+    id: 2,
+    title: "Konfigurasi Jaringan Skyline",
+    category: "network",
+    description: "Membangun koneksi point-to-point dan membantu tim IT dalam konfigurasi jaringan.",
+    fullDescription: "Selama bekerja di PT Skyline Semesta, saya membantu tim IT dalam konfigurasi jaringan point-to-point menggunakan Mikrotik dan Ubiquiti. Proyek ini mencakup instalasi, konfigurasi, troubleshooting, dan dokumentasi lengkap sistem jaringan perusahaan.",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop",
+    tags: ["Networking", "IT Support", "Infrastructure"],
+    technologies: ["Mikrotik", "Ubiquiti", "Cisco", "Network Tools"],
+    features: ["Konfigurasi point-to-point connection", "Network troubleshooting dan optimization", "Dokumentasi network topology", "Performance monitoring dan reporting"],
+    demoLink: "#",
+    githubLink: "#",
+    featured: false
   }
 ];
 
@@ -81,7 +92,7 @@ const certificatesData = [
     issuer: "Kementerian Kominfo",
     date: "2024",
     description: "Sertifikat keamanan digital yang mencakup best practices dalam mengamankan sistem informasi, awareness terhadap ancaman siber, dan implementasi security protocols.",
-    image: "https://via.placeholder.com/400x250/157668/ffffff?text=Keamanan+Digital",
+    image: placeholderImg("Keamanan Digital", 400, 250),
     featured: true
   },
   {
@@ -90,7 +101,7 @@ const certificatesData = [
     issuer: "Dicoding Academy",
     date: "2023",
     description: "Pelatihan komprehensif tentang dasar-dasar UI/UX design, mencakup user research, wireframing, prototyping, dan usability testing menggunakan tools modern seperti Figma.",
-    image: "https://via.placeholder.com/400x250/157668/ffffff?text=UI%2FUX+Design",
+    image: placeholderImg("UI/UX Design", 400, 250),
     featured: true
   },
   {
@@ -99,7 +110,7 @@ const certificatesData = [
     issuer: "Cisco Networking Academy",
     date: "2023",
     description: "Sertifikasi fundamental networking yang mencakup OSI model, TCP/IP, routing, switching, dan network troubleshooting. Persiapan untuk sertifikasi CCNA.",
-    image: "https://via.placeholder.com/400x250/157668/ffffff?text=Networking+Basics",
+    image: placeholderImg("Networking Basics", 400, 250),
     featured: true
   },
   {
@@ -108,7 +119,7 @@ const certificatesData = [
     issuer: "Google Cloud",
     date: "2024",
     description: "Pengenalan cloud computing menggunakan Google Cloud Platform, termasuk compute engine, storage, networking, dan best practices dalam cloud architecture.",
-    image: "https://via.placeholder.com/400x250/157668/ffffff?text=Cloud+Computing",
+    image: placeholderImg("Cloud Computing", 400, 250),
     featured: false
   },
   {
@@ -117,7 +128,7 @@ const certificatesData = [
     issuer: "FreeCodeCamp",
     date: "2024",
     description: "Sertifikasi front-end development yang mencakup HTML5, CSS3, JavaScript ES6+, responsive design, dan modern web development practices.",
-    image: "https://via.placeholder.com/400x250/157668/ffffff?text=Frontend+Dev",
+    image: placeholderImg("Frontend Dev", 400, 250),
     featured: false
   }
 ];
@@ -125,14 +136,15 @@ const certificatesData = [
 const experienceData = [
   {
     id: 1,
-    title: "Magang di Kominfo Garut",
-    company: "Dinas Kominfo Garut",
+    title: "Magang di Komidigi",
+    company: "Kementerian Komunikasi dan Digital",
     description: "Membuat SOP, modul, dan desain grafis untuk keamanan digital.",
     fullDescription: "Melakukan magang selama 3 bulan di Dinas Komunikasi dan Informatika Kabupaten Garut. Fokus pada pengembangan sistem keamanan digital dan edukasi masyarakat tentang cyber security.",
     date: "2024",
     image: "img/kominfo.jpg",
     tags: ["Internship", "Government", "Digital Security"],
     responsibilities: ["Merancang Standard Operating Procedure (SOP) keamanan digital", "Membuat modul pembelajaran interaktif untuk awareness keamanan siber", "Mendesain infografis dan konten edukasi digital", "Membantu dokumentasi sistem informasi pemerintah"],
+    certificateLink: "#",
     featured: true
   },
   {
@@ -145,6 +157,7 @@ const experienceData = [
     image: "img/skyline.jpg",
     tags: ["IT Support", "Networking", "Infrastructure"],
     responsibilities: ["Konfigurasi dan instalasi jaringan point-to-point", "Troubleshooting masalah jaringan dan hardware", "Dokumentasi network topology dan system configuration", "Maintenance dan monitoring performa jaringan"],
+    certificateLink: "#",
     featured: true
   },
   {
@@ -157,6 +170,7 @@ const experienceData = [
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=500&fit=crop",
     tags: ["Freelance", "Web Development", "UI/UX"],
     responsibilities: ["Mengembangkan website responsif dengan HTML, CSS, JavaScript", "Konsultasi dengan klien untuk requirement gathering", "Implementasi design system dan branding", "Maintenance dan update website klien"],
+    certificateLink: "#",
     featured: false
   },
   {
@@ -169,6 +183,7 @@ const experienceData = [
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=500&fit=crop",
     tags: ["Teaching", "Programming", "Networking"],
     responsibilities: ["Membantu dosen dalam praktikum pemrograman", "Memberikan tutorial dan guidance ke mahasiswa", "Troubleshooting masalah teknis di lab", "Membuat modul praktikum dan exercise"],
+    certificateLink: "#",
     featured: false
   },
   {
@@ -181,6 +196,7 @@ const experienceData = [
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop",
     tags: ["Volunteer", "Community", "Event Management"],
     responsibilities: ["Koordinasi dengan speaker dan sponsor", "Mengelola registrasi dan dokumentasi event", "Promosi event melalui social media", "Membantu setup teknis saat event berlangsung"],
+    certificateLink: "#",
     featured: false
   }
 ];
@@ -192,7 +208,7 @@ const educationData = [
     major: "S1 Teknologi Informasi",
     date: "2021 - Sekarang",
     description: "Menempuh pendidikan sarjana di bidang Teknologi Informasi dengan fokus pada software engineering, web development, dan UI/UX design. Aktif dalam organisasi kampus dan berbagai project pembelajaran.",
-    image: "https://via.placeholder.com/800x500",
+    image: placeholderImg("Universitas Garut", 800, 500),
     featured: true
   },
   {
@@ -201,45 +217,168 @@ const educationData = [
     major: "Teknik Komputer dan Jaringan",
     date: "2018 - 2021",
     description: "Menyelesaikan pendidikan kejuruan dengan jurusan Teknik Komputer dan Jaringan. Mempelajari dasar-dasar networking, hardware, dan sistem operasi. Mengikuti berbagai lomba dan sertifikasi kompetensi.",
-    image: "https://via.placeholder.com/800x500",
+    image: placeholderImg("SMK Negeri 9 Garut", 800, 500),
     featured: true
   }
 ];
 
-// ========== INITIALIZATION ==========
-document.addEventListener('DOMContentLoaded', function() {
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-  initMenu();
-  initTypingEffect();
-  initSkillBars();
-  initProjects();
-  initCertificates();
-  initExperience();
-  initEducation();
-  initSmoothScroll();
-  initModals();
-});
+// ========== NAVIGASI PIL (indikator bergeser + scrollspy) ==========
+function initNav() {
+  const nav = document.getElementById('nav-pill');
+  const indicator = document.getElementById('nav-indicator');
+  if (!nav || !indicator) return;
 
-// ========== MENU ==========
-function initMenu() {
-  const menuToggle = document.getElementById("menu-toggle");
-  const menu = document.getElementById("menu");
-  if (menuToggle && menu) {
-    menuToggle.addEventListener("click", () => menu.classList.toggle("hidden"));
-    menu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth < 768) menu.classList.add('hidden');
+  const items = Array.from(nav.querySelectorAll('.nav-item'));
+  let current = null;
+  let locked = false;      // true saat scroll otomatis akibat klik menu
+  let lockTimer = null;
+  let ticking = false;
+
+  function moveIndicator(item, animate) {
+    if (!animate) indicator.classList.add('no-anim');
+    // Posisi dihitung relatif terhadap pil (bukan offsetParent) agar presisi
+    const navRect = nav.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    indicator.style.setProperty('--x', (itemRect.left - navRect.left - nav.clientLeft) + 'px');
+    indicator.style.setProperty('--w', itemRect.width + 'px');
+    indicator.style.opacity = '1';
+    if (!animate) {
+      void indicator.offsetWidth;            // paksa reflow agar posisi langsung berlaku
+      indicator.classList.remove('no-anim');
+    }
+  }
+
+  function setActive(item, animate = true) {
+    if (!item) return;
+    if (item !== current) {
+      items.forEach(i => {
+        i.classList.remove('active', 'pop');
+        i.removeAttribute('aria-current');
       });
+      item.classList.add('active');
+      item.setAttribute('aria-current', 'location');
+      if (animate) {
+        void item.offsetWidth;
+        item.classList.add('pop');
+      }
+      current = item;
+    }
+    moveIndicator(item, animate);
+  }
+
+  function sectionOf(item) {
+    return document.getElementById(item.dataset.section);
+  }
+
+  function detectCurrent() {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let found = items[0];
+    items.forEach(item => {
+      const sec = sectionOf(item);
+      if (sec && sec.offsetTop <= y) found = item;
+    });
+    // Di dasar halaman, bagian terakhir (Kontak) selalu aktif
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      found = items[items.length - 1];
+    }
+    return found;
+  }
+
+  function onScroll() {
+    if (locked) {
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { locked = false; }, 150);
+      return;
+    }
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      setActive(detectCurrent());
+      ticking = false;
     });
   }
+
+  // Klik: indikator langsung bergeser ke item yang dipilih
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      setActive(item);
+      locked = true;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { locked = false; }, 1000);
+    });
+  });
+
+  // Efek tekan (indikator membesar sedikit)
+  const press = () => nav.classList.add('pressing');
+  const release = () => nav.classList.remove('pressing');
+  nav.addEventListener('pointerdown', press);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => nav.addEventListener(ev, release));
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => setActive(current || items[0], false));
+  window.addEventListener('load', () => setActive(current || detectCurrent(), false));
+
+  // Font web (Inter) bisa mengubah lebar menu setelah dimuat -> hitung ulang posisi indikator
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => setActive(current || items[0], false));
+  }
+
+  setActive(detectCurrent(), false);
+}
+
+// ========== SEGMENTED CONTROL (filter proyek, indikator bergeser) ==========
+function initSegmented() {
+  const seg = document.getElementById('project-filter');
+  if (!seg) return;
+  const indicator = seg.querySelector('.seg-indicator');
+  const items = Array.from(seg.querySelectorAll('.seg-item'));
+  if (!indicator || !items.length) return;
+  let current = items.find(i => i.classList.contains('active')) || items[0];
+
+  function place(item, animate) {
+    if (!animate) indicator.classList.add('no-anim');
+    const segRect = seg.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    // scrollLeft: di layar sempit kontrol ini bisa digeser horizontal
+    indicator.style.setProperty('--x', (itemRect.left - segRect.left - seg.clientLeft + seg.scrollLeft) + 'px');
+    indicator.style.setProperty('--w', itemRect.width + 'px');
+    indicator.style.opacity = '1';
+    if (!animate) {
+      void indicator.offsetWidth;
+      indicator.classList.remove('no-anim');
+    }
+  }
+
+  function select(item, animate = true) {
+    items.forEach(i => i.setAttribute('aria-pressed', String(i === item)));
+    current = item;
+    place(item, animate);
+    if (animate && seg.scrollWidth > seg.clientWidth) {
+      item.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  items.forEach(item => item.addEventListener('click', () => select(item)));
+
+  const press = () => seg.classList.add('pressing');
+  const release = () => seg.classList.remove('pressing');
+  seg.addEventListener('pointerdown', press);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => seg.addEventListener(ev, release));
+
+  window.addEventListener('resize', () => place(current, false));
+  window.addEventListener('load', () => place(current, false));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => place(current, false));
+  }
+  place(current, false);
 }
 
 // ========== TYPING EFFECT ==========
 function initTypingEffect() {
-  const texts = ["Ahmad", "UI/UX Designer", "Web Developer", "Frontend Enthusiast"];
+  const texts = ["Ahmad", "UI/UX Designer", "Web Developer", "Front-end Developer"];
   let textIndex = 0, charIndex = 0, isDeleting = false;
   const element = document.getElementById('typing-text');
-  if (!element) return;
+  if (!element) return
 
   function type() {
     const currentText = texts[textIndex];
@@ -260,22 +399,6 @@ function initTypingEffect() {
   type();
 }
 
-// ========== SKILL BARS ==========
-function initSkillBars() {
-  const skillBars = document.querySelectorAll('.skill-bar');
-  function animateSkills() {
-    skillBars.forEach(bar => {
-      const rect = bar.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.8 && !bar.classList.contains('animated')) {
-        bar.classList.add('animated');
-        bar.style.width = (bar.getAttribute('data-width') || '0') + '%';
-      }
-    });
-  }
-  window.addEventListener('scroll', animateSkills);
-  window.addEventListener('load', animateSkills);
-}
-
 // ========== SMOOTH SCROLL ==========
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -291,21 +414,28 @@ function initSmoothScroll() {
   });
 }
 
+// ========== PANAH TOMBOL "LIHAT LEBIH BANYAK" ==========
+// Lucide membuat ulang ikon setiap createIcons(), jadi elemen panah harus dicari ulang
+// setiap kali dipakai (referensi yang disimpan di awal menjadi usang).
+function setArrow(id, rotated) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('rotated', rotated);
+}
+
 // ========== PROJECTS ==========
 function initProjects() {
   const container = document.getElementById('projects-container');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const viewMoreBtn = document.getElementById('view-more-projects-btn');
-  const arrowIcon = document.getElementById('projects-arrow-icon');
   const btnText = document.getElementById('projects-btn-text');
   let currentFilter = 'all', showingAll = false;
 
   function createProjectCard(project) {
     const tagsHTML = project.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
     return `
-      <article class="bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer card-hover" data-id="${project.id}">
+      <article class="card overflow-hidden cursor-pointer card-hover" data-id="${project.id}">
         <div class="overflow-hidden h-56"><img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover"></div>
-        <div class="p-5">
+        <div class="p-6">
           <div class="mb-3">${tagsHTML}</div>
           <h3 class="text-xl font-semibold text-gray-800 mb-2">${project.title}</h3>
           <p class="text-gray-600 text-sm mb-4 line-clamp-2">${project.description}</p>
@@ -331,8 +461,11 @@ function initProjects() {
 
   function filterProjects(category) {
     currentFilter = category;
-    let filtered = category === 'all' ? projectsData : projectsData.filter(p => p.category === category);
-    if (!showingAll) filtered = filtered.filter(p => p.featured);
+    const isAll = category === 'all';
+    let filtered = isAll ? projectsData : projectsData.filter(p => p.category === category);
+    // Batas "unggulan" hanya berlaku di tab Semua; kategori tertentu menampilkan seluruh isinya
+    if (isAll && !showingAll) filtered = filtered.filter(p => p.featured);
+    if (viewMoreBtn) viewMoreBtn.style.display = isAll ? 'flex' : 'none';
     renderProjects(filtered);
   }
 
@@ -341,6 +474,8 @@ function initProjects() {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       showingAll = false;
+      setArrow('projects-arrow-icon', false);
+      if (btnText) btnText.textContent = 'Lihat Lebih Banyak';
       filterProjects(btn.dataset.filter);
     });
   });
@@ -348,7 +483,7 @@ function initProjects() {
   if (viewMoreBtn) {
     viewMoreBtn.addEventListener('click', () => {
       showingAll = !showingAll;
-      arrowIcon.classList.toggle('rotated');
+      setArrow('projects-arrow-icon', showingAll);
       btnText.textContent = showingAll ? 'Lihat Lebih Sedikit' : 'Lihat Lebih Banyak';
       filterProjects(currentFilter);
     });
@@ -377,15 +512,14 @@ function openProjectModal(project) {
 function initCertificates() {
   const container = document.getElementById('certificates-container');
   const viewMoreBtn = document.getElementById('view-more-certificates-btn');
-  const arrowIcon = document.getElementById('certificates-arrow-icon');
   const btnText = document.getElementById('certificates-btn-text');
   let showingAll = false;
 
   function createCertCard(cert) {
     return `
-      <article class="bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer card-hover" data-id="${cert.id}">
+      <article class="card overflow-hidden cursor-pointer card-hover" data-id="${cert.id}">
         <div class="overflow-hidden h-56"><img src="${cert.image}" alt="${cert.title}" class="w-full h-full object-cover"></div>
-        <div class="p-5">
+        <div class="p-6">
           <h3 class="font-semibold text-lg mb-1">${cert.title}</h3>
           <p class="text-gray-600 text-sm">${cert.issuer}</p>
           <p class="text-gray-500 text-xs mt-1">${cert.date}</p>
@@ -407,7 +541,7 @@ function initCertificates() {
   if (viewMoreBtn) {
     viewMoreBtn.addEventListener('click', () => {
       showingAll = !showingAll;
-      arrowIcon.classList.toggle('rotated');
+      setArrow('certificates-arrow-icon', showingAll);
       btnText.textContent = showingAll ? 'Lihat Lebih Sedikit' : 'Lihat Lebih Banyak';
       renderCerts(showingAll ? certificatesData : certificatesData.filter(c => c.featured));
     });
@@ -433,14 +567,13 @@ function openCertModal(cert) {
 function initExperience() {
   const container = document.getElementById('experience-container');
   const viewMoreBtn = document.getElementById('view-more-experience-btn');
-  const arrowIcon = document.getElementById('experience-arrow-icon');
   const btnText = document.getElementById('experience-btn-text');
   let showingAll = false;
 
   function createExpCard(exp) {
   const tagsHTML = exp.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
   return `
-    <article class="bg-white rounded-3xl shadow-lg overflow-hidden cursor-pointer card-hover border border-gray-100" data-id="${exp.id}">
+    <article class="card overflow-hidden cursor-pointer card-hover" data-id="${exp.id}">
       <div class="overflow-hidden h-56"><img src="${exp.image}" alt="${exp.title}" class="w-full h-full object-cover"></div>
       <div class="p-6">
         <div class="mb-4">${tagsHTML}</div>
@@ -478,7 +611,14 @@ function initExperience() {
   document.getElementById('exp-modal-description').textContent = exp.fullDescription;
   document.getElementById('exp-modal-tags').innerHTML = exp.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
   document.getElementById('exp-modal-responsibilities').innerHTML = exp.responsibilities.map(r => `<li>${r}</li>`).join('');
-  
+
+  // Tombol sertifikat: hanya tampil kalau pengalaman ini punya certificateLink
+  const certWrap = document.getElementById('exp-modal-cert-wrap');
+  const hasCert = Boolean(exp.certificateLink);
+  if (hasCert) document.getElementById('exp-modal-cert-link').href = exp.certificateLink;
+  certWrap.classList.toggle('hidden', !hasCert);
+  certWrap.classList.toggle('flex', hasCert);
+
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   document.body.style.overflow = 'hidden';
@@ -493,7 +633,7 @@ function initExperience() {
     viewMoreBtn.style.display = 'flex';
     viewMoreBtn.addEventListener('click', () => {
       showingAll = !showingAll;
-      arrowIcon.classList.toggle('rotated');
+      setArrow('experience-arrow-icon', showingAll);
       btnText.textContent = showingAll ? 'Lihat Lebih Sedikit' : 'Lihat Lebih Banyak';
       renderExp(showingAll ? experienceData : experienceData.filter(e => e.featured));
     });
@@ -510,9 +650,9 @@ function initEducation() {
 
   function createEduCard(edu) {
     return `
-      <article class="bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer card-hover" data-id="${edu.id}">
+      <article class="card overflow-hidden cursor-pointer card-hover" data-id="${edu.id}">
         <div class="overflow-hidden h-56"><img src="${edu.image}" alt="${edu.title}" class="w-full h-full object-cover"></div>
-        <div class="p-5">
+        <div class="p-6">
           <h3 class="font-semibold text-lg mb-1">${edu.title}</h3>
           <p class="text-gray-600 text-sm">${edu.major}</p>
           <p class="text-gray-500 text-xs mt-1">${edu.date}</p>
@@ -535,7 +675,7 @@ function initEducation() {
     viewMoreBtn.style.display = 'flex';
     viewMoreBtn.addEventListener('click', () => {
       showingAll = !showingAll;
-      document.getElementById('education-arrow-icon').classList.toggle('rotated');
+      setArrow('education-arrow-icon', showingAll);
       document.getElementById('education-btn-text').textContent = showingAll ? 'Lihat Lebih Sedikit' : 'Lihat Lebih Banyak';
       renderEdu(showingAll ? educationData : educationData.filter(e => e.featured));
     });
@@ -598,17 +738,13 @@ function closeModal(modalId) {
 // ========== INITIALIZATION ==========
 document.addEventListener('DOMContentLoaded', function() {
   if (typeof lucide !== 'undefined') lucide.createIcons();
-  initMenu();
+  initNav();
+  initSegmented();
   initTypingEffect();
-  initSkillBars();
   initProjects();
   initCertificates();
   initExperience();
   initEducation();
   initSmoothScroll();
   initModals();
-  initScrollReveal();
-  initHeaderScroll();
 });
-
-

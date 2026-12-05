@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Portofolio Ahmad - Mahasiswa IT fokus UI/UX Design dan Web Development">
   <title>Portofolio Ahmad - UI/UX Designer & Web Developer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -22,123 +22,50 @@
       }
     }
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 
 <body class="bg-white text-gray-800 scroll-smooth">
-  <header class="fixed w-full z-50 backdrop-blur-sm bg-white/90 shadow-sm">
-    <nav class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
-      <a href="#hero" class="logo text-2xl font-bold text-gray-800">Ahmad's<span class="italic-logo">Portfolio</span></a>
-      <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none text-2xl">☰</button>
-      <ul id="menu" class="hidden md:flex flex-col md:flex-row md:space-x-6 text-gray-700 font-medium absolute md:relative top-16 md:top-0 left-0 md:left-auto w-full md:w-auto bg-white md:bg-transparent shadow-md md:shadow-none p-6 md:p-0">
-        <li><a href="#hero" class="block py-2 md:py-0 hover:text-primary transition">Beranda</a></li>
-        <li><a href="#about" class="block py-2 md:py-0 hover:text-primary transition">Tentang</a></li>
-        <li><a href="#skills" class="block py-2 md:py-0 hover:text-primary transition">Keahlian</a></li>
-        <li><a href="#projects" class="block py-2 md:py-0 hover:text-primary transition">Proyek</a></li>
-        <li><a href="#education" class="block py-2 md:py-0 hover:text-primary transition">Pendidikan</a></li>
-        <li><a href="#experience" class="block py-2 md:py-0 hover:text-primary transition">Pengalaman</a></li>
-        <li><a href="#certificates" class="block py-2 md:py-0 hover:text-primary transition">Sertifikat</a></li>
-        <li><a href="#contact" class="block py-2 md:py-0 hover:text-primary transition">Kontak</a></li>
+  <header class="site-header">
+    <nav class="nav-pill" id="nav-pill" aria-label="Navigasi utama">
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      <ul class="nav-list">
+        <li><a href="#hero" class="nav-item" data-section="hero" aria-label="Beranda"><i data-lucide="house" class="nav-icon"></i><span>Beranda</span></a></li>
+        <li><a href="#projects" class="nav-item" data-section="projects" aria-label="Proyek"><i data-lucide="folder-kanban" class="nav-icon"></i><span>Proyek</span></a></li>
+        <li><a href="#experience" class="nav-item" data-section="experience" aria-label="Pengalaman"><i data-lucide="briefcase" class="nav-icon"></i><span>Pengalaman</span></a></li>
+        <li><a href="#skills" class="nav-item" data-section="skills" aria-label="Keahlian"><i data-lucide="sparkles" class="nav-icon"></i><span>Keahlian</span></a></li>
+        <li><a href="#about" class="nav-item" data-section="about" aria-label="Tentang"><i data-lucide="user" class="nav-icon"></i><span>Tentang</span></a></li>
+        <li><a href="#contact" class="nav-item" data-section="contact" aria-label="Kontak"><i data-lucide="mail" class="nav-icon"></i><span>Kontak</span></a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section id="hero" class="relative pt-40 pb-32 text-center px-4 min-h-screen flex items-center justify-center">
+    <section id="hero" class="hero-section relative pt-40 pb-32 text-center px-4 min-h-screen flex items-center justify-center">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
       <div class="relative z-10 hero-content">
         <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
           Saya <span id="typing-text" class="text-primary"></span><span class="typing-cursor">|</span>
         </h1>
         <p class="text-gray-600 max-w-2xl mx-auto mb-10 text-base sm:text-lg md:text-xl leading-relaxed">
-          Saya seorang mahasiswa IT yang fokus pada desain UI/UX dan pengembangan web.
+          Saya lulusan Teknologi Informasi yang tertarik membangun dan mengembangkan produk digital, mulai dari desain antarmuka hingga pengembangan web.
         </p>
-        <a href="assets/CV-Ahmad.pdf" download class="cta-button inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full hover:bg-primary-dark transition-all duration-500 font-medium text-lg shadow-lg hover:shadow-xl hover:scale-105">
-          <span>Unduh CV</span>
-          <i data-lucide="download" class="w-5 h-5"></i>
-        </a>
-      </div>
-    </section>
-
-    <section id="about" class="max-w-6xl mx-auto py-20 px-4 sm:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <img src="https://via.placeholder.com/250" alt="Foto Ahmad" class="rounded-2xl shadow-lg w-64 h-64 object-cover mx-auto md:mx-0">
-        <div>
-          <h2 class="section-title">Tentang Saya</h2>
-          <p class="text-gray-700 leading-relaxed mb-4">
-            Halo! Saya <span class="font-semibold">Ahmad</span>, seorang mahasiswa Teknologi Informasi yang bersemangat dalam dunia <span class="text-primary font-medium">UI/UX Design</span> dan <span class="text-primary font-medium">Web Development</span>.
-          </p>
-          <p class="text-gray-700 leading-relaxed">
-            Saat ini saya memperdalam kemampuan di bidang Front-End Development menggunakan HTML, CSS, JavaScript, dan Tailwind CSS.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="bg-gray-50 py-20 px-6">
-      <div class="max-w-6xl mx-auto text-center mb-12">
-        <h2 class="section-title">Keahlian</h2>
-        <p class="section-subtitle">Kemampuan utama yang saya miliki di bidang teknologi, komunikasi, dan desain.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
-          <h3 class="text-xl font-semibold text-primary mb-6 flex items-center gap-2">
-            <i data-lucide="laptop-minimal" class="w-5 h-5"></i>Hard Skill
-          </h3>
-          <div class="space-y-5">
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>HTML, CSS, JS</span><span>90%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="90"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>Tailwind CSS</span><span>85%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="85"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>Networking Basics</span><span>75%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="75"></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
-          <h3 class="text-xl font-semibold text-primary mb-6 flex items-center gap-2">
-            <i data-lucide="lightbulb" class="w-5 h-5"></i>Soft Skill
-          </h3>
-          <div class="space-y-5">
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>Komunikasi Efektif</span><span>80%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="80"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>Kerjasama Tim</span><span>85%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="85"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>Manajemen Waktu</span><span>75%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="75"></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
-          <h3 class="text-xl font-semibold text-primary mb-6 flex items-center gap-2">
-            <i data-lucide="palette" class="w-5 h-5"></i>Design Skill
-          </h3>
-          <div class="space-y-5">
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>UI/UX Design (Figma)</span><span>80%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="80"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>Prototyping & Wireframing</span><span>85%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="85"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-700 text-sm font-medium mb-2"><span>Visual Composition</span><span>75%</span></div>
-              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="skill-bar h-2 rounded-full" data-width="75"></div></div>
-            </div>
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#projects" class="cta-button inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full hover:bg-primary-dark transition-all duration-500 font-medium text-lg">
+            <span>Lihat Proyek</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#contact" class="btn-glass">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+            <span>Hubungi Saya</span>
+          </a>
         </div>
       </div>
     </section>
@@ -149,11 +76,14 @@
           <h2 class="section-title">Proyek Saya</h2>
           <p class="section-subtitle">Beberapa proyek yang telah saya kerjakan dalam bidang UI/UX Design dan Web Development</p>
         </div>
-        <div class="flex flex-wrap justify-center gap-3 mb-12">
-          <button class="filter-btn active px-6 py-2 rounded-full bg-white text-gray-700 font-medium" data-filter="all">Semua</button>
-          <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-700 font-medium" data-filter="web">Web Development</button>
-          <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-700 font-medium" data-filter="design">UI/UX Design</button>
-          <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-700 font-medium" data-filter="network">Networking</button>
+        <div class="flex justify-center mb-12 px-1">
+          <div class="segmented" id="project-filter" role="group" aria-label="Filter proyek">
+            <span class="seg-indicator" aria-hidden="true"></span>
+            <button class="filter-btn seg-item active" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="filter-btn seg-item" data-filter="web" aria-pressed="false">Web Develop</button>
+            <button class="filter-btn seg-item" data-filter="design" aria-pressed="false">UI/UX Design</button>
+            <button class="filter-btn seg-item" data-filter="network" aria-pressed="false">Networking</button>
+          </div>
         </div>
         <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
         <div class="text-center mt-12">
@@ -165,23 +95,7 @@
       </div>
     </section>
 
-    <section id="education" class="bg-gray-50 py-20 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="section-title">Pendidikan</h2>
-          <p class="section-subtitle">Riwayat pendidikan formal saya</p>
-        </div>
-        <div id="education-container" class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto"></div>
-        <div class="text-center mt-12">
-          <button id="view-more-education-btn" class="view-more-btn" style="display: none;">
-            <span id="education-btn-text">Lihat Lebih Banyak</span>
-            <i data-lucide="chevron-down" id="education-arrow-icon" class="w-5 h-5 arrow-rotate"></i>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="py-20 px-6">
+    <section id="experience" class="bg-gray-50 py-20 px-6">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
           <h2 class="section-title">Pengalaman</h2>
@@ -197,18 +111,119 @@
       </div>
     </section>
 
-    <section id="certificates" class="bg-gray-50 py-20 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="section-title">Sertifikat</h2>
-          <p class="section-subtitle">Beberapa sertifikat yang pernah saya peroleh</p>
+    <section id="skills" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto text-center mb-12">
+        <h2 class="section-title">Keahlian</h2>
+        <p class="section-subtitle">Alat dan kemampuan yang saya gunakan, dikelompokkan berdasarkan seberapa sering saya memakainya.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div class="card card-hover p-6 skill-level" data-level="daily">
+          <h3 class="text-xl font-semibold text-primary mb-1 flex items-center gap-2">
+            <i data-lucide="zap" class="w-5 h-5"></i>Sehari-hari
+          </h3>
+          <p class="text-sm text-gray-500 mb-5">Dipakai rutin di proyek saya.</p>
+          <ul class="skill-chips">
+              <li class="skill-chip"><i data-lucide="code-xml" class="w-4 h-4"></i>HTML5</li>
+              <li class="skill-chip"><i data-lucide="paintbrush" class="w-4 h-4"></i>CSS3</li>
+              <li class="skill-chip"><i data-lucide="braces" class="w-4 h-4"></i>JavaScript</li>
+              <li class="skill-chip"><i data-lucide="wind" class="w-4 h-4"></i>Tailwind CSS</li>
+              <li class="skill-chip"><i data-lucide="figma" class="w-4 h-4"></i>Figma</li>
+              <li class="skill-chip"><i data-lucide="layout-template" class="w-4 h-4"></i>Wireframing</li>
+              <li class="skill-chip"><i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>Prototyping</li>
+          </ul>
         </div>
-        <div id="certificates-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto"></div>
-        <div class="text-center mt-12">
-          <button id="view-more-certificates-btn" class="view-more-btn">
-            <span id="certificates-btn-text">Lihat Lebih Banyak</span>
-            <i data-lucide="chevron-down" id="certificates-arrow-icon" class="w-5 h-5 arrow-rotate"></i>
-          </button>
+        <div class="card card-hover p-6 skill-level" data-level="comfortable">
+          <h3 class="text-xl font-semibold text-primary mb-1 flex items-center gap-2">
+            <i data-lucide="badge-check" class="w-5 h-5"></i>Nyaman
+          </h3>
+          <p class="text-sm text-gray-500 mb-5">Sudah terbiasa dan siap dipakai.</p>
+          <ul class="skill-chips">
+              <li class="skill-chip"><i data-lucide="smartphone" class="w-4 h-4"></i>Responsive Design</li>
+              <li class="skill-chip"><i data-lucide="search" class="w-4 h-4"></i>User Research</li>
+              <li class="skill-chip"><i data-lucide="pen-tool" class="w-4 h-4"></i>Adobe Illustrator</li>
+              <li class="skill-chip"><i data-lucide="router" class="w-4 h-4"></i>Mikrotik</li>
+              <li class="skill-chip"><i data-lucide="wifi" class="w-4 h-4"></i>Ubiquiti</li>
+              <li class="skill-chip"><i data-lucide="network" class="w-4 h-4"></i>Network Troubleshooting</li>
+          </ul>
+        </div>
+        <div class="card card-hover p-6 skill-level" data-level="learning">
+          <h3 class="text-xl font-semibold text-primary mb-1 flex items-center gap-2">
+            <i data-lucide="sprout" class="w-5 h-5"></i>Sedang Dipelajari
+          </h3>
+          <p class="text-sm text-gray-500 mb-5">Sedang saya dalami sekarang.</p>
+          <ul class="skill-chips">
+              <li class="skill-chip"><i data-lucide="atom" class="w-4 h-4"></i>React</li>
+              <li class="skill-chip"><i data-lucide="server" class="w-4 h-4"></i>Node.js</li>
+              <li class="skill-chip"><i data-lucide="network" class="w-4 h-4"></i>Cisco CCNA</li>
+              <li class="skill-chip"><i data-lucide="cloud" class="w-4 h-4"></i>Google Cloud</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto mt-20">
+        <h3 class="subsection-title text-center mb-8">Soft Skill</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+        <div class="card p-6">
+          <div class="level-icon mb-4"><i data-lucide="messages-square" class="w-5 h-5"></i></div>
+          <h4 class="font-semibold text-gray-800 mb-1">Komunikasi</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">Menyusun SOP dan modul edukasi keamanan digital untuk masyarakat saat magang di Kominfo Garut.</p>
+        </div>
+        <div class="card p-6">
+          <div class="level-icon mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
+          <h4 class="font-semibold text-gray-800 mb-1">Kerja Sama Tim</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">Berkoordinasi dengan pembicara dan sponsor sebagai volunteer di Tech Community Garut.</p>
+        </div>
+        <div class="card p-6">
+          <div class="level-icon mb-4"><i data-lucide="calendar-clock" class="w-5 h-5"></i></div>
+          <h4 class="font-semibold text-gray-800 mb-1">Manajemen Waktu</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">Membagi waktu antara kuliah, pekerjaan freelance, dan kegiatan komunitas.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="bg-gray-50 py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-[16rem_1fr] gap-8 md:gap-12 items-center max-w-5xl mx-auto">
+          <!-- Ganti src dengan foto asli, misalnya "img/foto-profil.jpg" -->
+          <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232dd4bf%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23157668%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%22180%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3EA%3C/text%3E%3C/svg%3E" alt="Foto Ahmad" class="card w-64 h-64 object-cover mx-auto md:mx-0">
+          <div>
+            <h2 class="section-title">Tentang Saya</h2>
+            <p class="text-gray-700 leading-relaxed mb-4">
+              Halo! Saya <span class="font-semibold">Ahmad</span>, lulusan Teknologi Informasi Universitas Garut yang antusias membangun dan mengembangkan produk digital, mulai dari<span class="text-primary font-medium">UI/UX Design</span> hingga <span class="text-primary font-medium">Web Development</span>.
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              Saat ini saya memperdalam kemampuan di bidang Front-End Development menggunakan HTML, CSS, JavaScript, dan Tailwind CSS.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-24">
+          <div class="text-center mb-10">
+            <h3 class="subsection-title">Pendidikan</h3>
+            <p class="section-subtitle">Riwayat pendidikan formal saya</p>
+          </div>
+          <div id="education-container" class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto"></div>
+          <div class="text-center mt-12">
+            <button id="view-more-education-btn" class="view-more-btn" style="display: none;">
+              <span id="education-btn-text">Lihat Lebih Banyak</span>
+              <i data-lucide="chevron-down" id="education-arrow-icon" class="w-5 h-5 arrow-rotate"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-24">
+          <div class="text-center mb-10">
+            <h3 class="subsection-title">Sertifikat</h3>
+            <p class="section-subtitle">Beberapa sertifikat yang pernah saya peroleh</p>
+          </div>
+          <div id="certificates-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto"></div>
+          <div class="text-center mt-12">
+            <button id="view-more-certificates-btn" class="view-more-btn">
+              <span id="certificates-btn-text">Lihat Lebih Banyak</span>
+              <i data-lucide="chevron-down" id="certificates-arrow-icon" class="w-5 h-5 arrow-rotate"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -231,19 +246,18 @@
   </main>
 
   <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
-    <p>&copy; 2025 Ahmad. All rights reserved.</p>
-    <p>Designed with passion and precision</p>
+    <p>&copy; 2027 Ahmad. All rights reserved.</p>
   </footer>
 
    <!-- PROJECT MODAL -->
   <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4 modal-base">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
       <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
         <h3 id="modal-title" class="text-2xl font-bold text-gray-800"></h3>
         <button id="close-modal" class="text-gray-500 hover:text-gray-700"><i data-lucide="x" class="w-6 h-6"></i></button>
       </div>
       <div class="p-6">
-        <img id="modal-image" src="" alt="" class="w-full h-64 object-cover rounded-xl mb-6">
+        <img id="modal-image" src="" alt="" class="w-full h-64 object-cover rounded-2xl mb-6">
         <div id="modal-tags" class="mb-4"></div>
         <div class="space-y-4">
           <div>
@@ -251,7 +265,7 @@
             <p id="modal-description" class="text-gray-600 leading-relaxed"></p>
           </div>
           <div>
-            <h4 class="font-semibold text-gray-800 mb-2 flex items-center gap-2"><i data-lucide="tool" class="w-5 h-5 text-primary"></i>Teknologi</h4>
+            <h4 class="font-semibold text-gray-800 mb-2 flex items-center gap-2"><i data-lucide="wrench" class="w-5 h-5 text-primary"></i>Teknologi</h4>
             <div id="modal-tech" class="flex flex-wrap gap-2"></div>
           </div>
           <div>
@@ -273,13 +287,13 @@
 
   <!-- CERTIFICATE MODAL -->
   <div id="certificate-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4 modal-base">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
       <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
         <h3 id="cert-modal-title" class="text-2xl font-bold text-gray-800"></h3>
         <button id="close-cert-modal" class="text-gray-500 hover:text-gray-700"><i data-lucide="x" class="w-6 h-6"></i></button>
       </div>
       <div class="p-6">
-        <img id="cert-modal-image" src="" alt="" class="w-full h-auto object-contain rounded-xl mb-6">
+        <img id="cert-modal-image" src="" alt="" class="w-full h-auto object-contain rounded-2xl mb-6">
         <div class="space-y-4">
           <div>
             <h4 class="font-semibold text-gray-800 mb-2 flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-primary"></i>Informasi Sertifikat</h4>
@@ -297,13 +311,13 @@
 
   <!-- EXPERIENCE MODAL -->
   <div id="experience-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4 modal-base">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
       <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
         <h3 id="exp-modal-title" class="text-2xl font-bold text-gray-800"></h3>
         <button id="close-exp-modal" class="text-gray-500 hover:text-gray-700"><i data-lucide="x" class="w-6 h-6"></i></button>
       </div>
       <div class="p-6">
-        <img id="exp-modal-image" src="" alt="" class="w-full h-64 object-cover rounded-xl mb-6">
+        <img id="exp-modal-image" src="" alt="" class="w-full h-64 object-cover rounded-2xl mb-6">
         <div id="exp-modal-tags" class="mb-4"></div>
         <div class="space-y-4">
           <div>
@@ -318,6 +332,11 @@
             <h4 class="font-semibold text-gray-800 mb-2 flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-primary"></i>Tanggung Jawab</h4>
             <ul id="exp-modal-responsibilities" class="list-disc list-inside text-gray-600 space-y-1"></ul>
           </div>
+          <div id="exp-modal-cert-wrap" class="hidden gap-4 pt-4">
+            <a id="exp-modal-cert-link" href="#" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-dark transition-colors">
+              <i data-lucide="award" class="w-5 h-5"></i>Lihat Sertifikat
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -325,13 +344,13 @@
 
   <!-- EDUCATION MODAL -->
   <div id="education-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4 modal-base">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
       <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
         <h3 id="edu-modal-title" class="text-2xl font-bold text-gray-800"></h3>
         <button id="close-edu-modal" class="text-gray-500 hover:text-gray-700"><i data-lucide="x" class="w-6 h-6"></i></button>
       </div>
       <div class="p-6">
-        <img id="edu-modal-image" src="" alt="" class="w-full h-64 object-cover rounded-xl mb-6">
+        <img id="edu-modal-image" src="" alt="" class="w-full h-64 object-cover rounded-2xl mb-6">
         <div class="space-y-4">
           <div>
             <h4 class="font-semibold text-gray-800 mb-2 flex items-center gap-2"><i data-lucide="graduation-cap" class="w-5 h-5 text-primary"></i>Program Studi</h4>
